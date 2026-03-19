@@ -2,13 +2,12 @@
   "name": "allotr-https-graphql-resources",
   "version": "1.0.0",
   "description": "A GraphQL server with Queries and Mutations",
-  "main": "handler.ts",
+  "main": "./dist/index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 0",
-    "build": "tsc --build ./tsconfig.json",
+    "build": "tsc -build tsconfig.json",
     "watch-build": "tsc --build --watch ./tsconfig.json",
-    "start-local": "node ./dist/function/index.js",
-    "start": "node ../dist/function/index.js"
+    "start": "node ./dist/index.js"
   },
   "keywords": [],
   "author": "",
@@ -45,7 +44,7 @@
     "ioredis": "^5.3.2",
     "lodash": "^4.17.21",
     "mongodb": "^4.17.1",
-    "uWebSockets.js": "github:uNetworking/uWebSockets.js#v20.31.0",
+    "uWebSockets.js": "github:uNetworking/uWebSockets.js#v20.59.0",
     "web-push": "^3.6.4"
   }
 }

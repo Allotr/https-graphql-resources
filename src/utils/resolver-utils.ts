@@ -206,7 +206,7 @@ async function clearOutQueueDependantTickets(
 
     const functionMap: Record<typeof status, Function> = {
         // releaseResource
-        ACTIVE: async (parent, args, context: GraphQLContext) => {
+        ACTIVE: async (parent: never, args: any, context: GraphQLContext) => {
             const timestamp = new Date();
             const { requestFrom, resourceId, userId: targetUserId } = args
             const userId = getTargetUserId(context.user, targetUserId);
@@ -274,10 +274,10 @@ async function clearOutQueueDependantTickets(
 
 
             // Status changed, now let's return the new resource
-            return generateOutputByResource[requestFrom](resource, userId, resourceId, db);
+            return generateOutputByResource[requestFrom as RequestSource](resource, userId, resourceId, db);
         },
         // cancelResourceAcquire
-        AWAITING_CONFIRMATION: async (parent, args, context: GraphQLContext) => {
+        AWAITING_CONFIRMATION: async (parent: never, args: any, context: GraphQLContext) => {
             let timestamp = new Date();
             const { resourceId, userId: targetUserId } = args;
             const userId = getTargetUserId(context.user, targetUserId);
